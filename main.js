@@ -12,6 +12,7 @@ const projects = [
     title: 'Banking Management System',
     desc: 'A full-stack banking management system built with Spring Boot, HTML5, CSS3, JavaScript, and MySQL. Features Spring Security for authentication/authorization and Hibernate (JPA) for transaction management.',
     tags: ['Java', 'Spring Boot', 'Spring Security', 'Hibernate (JPA)', 'REST API', 'MySQL'],
+    live: 'https://banking-application-olive-six.vercel.app/',
     repo: 'https://github.com/Dharshini19-01/BANKING_MANAGEMENT_BACKEND.git'
   },
   {
@@ -104,12 +105,20 @@ document.querySelector('#app').innerHTML = `
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
           <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-          ${p.repo ? `
-            <div style="margin-top: 18px;">
-              <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-link">
-                <span>View Source Code</span>
-                <span style="font-size: 1.1em;">↗</span>
-              </a>
+          ${(p.live || p.repo) ? `
+            <div class="project-links">
+              ${p.live ? `
+                <a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link project-link--live">
+                  <span>Live Demo</span>
+                  <span style="font-size: 1.1em;">↗</span>
+                </a>
+              ` : ''}
+              ${p.repo ? `
+                <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View Source Code</span>
+                  <span style="font-size: 1.1em;">↗</span>
+                </a>
+              ` : ''}
             </div>
           ` : ''}
         </div>

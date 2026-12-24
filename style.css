@@ -474,6 +474,14 @@ section {
   border: 1px solid rgba(0, 223, 216, 0.25);
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
@@ -483,6 +491,9 @@ section {
   font-weight: 600;
   text-decoration: none;
   transition: all 0.25s ease;
+}
+.project-link--live {
+  color: #34d399;
 }
 .project-link:hover {
   color: #ffffff;
